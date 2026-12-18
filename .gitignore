@@ -1,0 +1,11 @@
+local/
+*.mp3
+*.m4a
+*.wav
+*.flac
+*.mp4
+*.mov
+__pycache__/
+assets/maquette/
+*.blend*
+*.wav
