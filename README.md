@@ -1,8 +1,10 @@
 # Create a Game of Thrones–inspired intro for your own city
 
-[![Charminar in the Hyderabad film](examples/hyderabad/cover.jpg)](https://x.com/saiyeniganti/status/2132312326116385243)
+[![Charminar in the Hyderabad film](examples/hyderabad/cover.webp)](https://x.com/saiyeniganti/status/2132312326116385243)
 
 **[Watch my Hyderabad film and the making-of on X](https://x.com/saiyeniganti/status/2132312326116385243)** · [Use the prompt](PROMPT.md) · [Read my Hyderabad brief](examples/hyderabad/DIRECTION.md)
+
+**What you get** · A guided workflow, an editable Charminar study and a gear template for a new city. The full Hyderabad film project is outside this starter. Your coding agent builds each new landmark.
 
 ## Give your AI agent one instruction
 
@@ -28,13 +30,17 @@ I asked GPT-6.3 Astra to imagine Hyderabad as the opening of a fantasy epic. Loo
 
 Astra gathered 63 reference photos and 22 clips, wrote the code and drove Blender. I gave feedback on the transitions. The map drew on 727,586 OpenStreetMap building records to create over 5,000 miniatures. Blender rendered the film on my MacBook without a video generation model.
 
-Astra also created an original score. For the version I shared on X, I chose the Game of Thrones theme. The bridge cue example below comes from the original arrangement.
+The Hyderabad cut on X uses **[Main Title by Ramin Djawadi](https://music.apple.com/us/song/1440799057)**. This is the default musical reference. [How to add music and check permissions](AUDIO.md). The recording is not included. Composer credit alone does not give permission to use the track.
 
 ## How your city takes shape
 
 First, choose the landmarks together using the numbered route sketch. The agent fills in stops.json and runs `python3 route.py local/mumbai` to create a local HTML file with links to OpenStreetMap. Compare several visual treatments drawn from local references and review a short moving look test. Approve the [storyboard](STORYBOARD.md), rough cut and each major scene. The [good practices guide](PRACTICES.md) includes filmmaking tips, six suggested review roles and a [working OpenStreetMap miniature selector](PRACTICES.md#map-recipe). After two scenes you can let the agent work through the rest together. Only approve a full-resolution render after watching the complete low-resolution cut.
 
-The default is an original score. For the main title option, provide your own authorised local recording. The agent should time the edit to your chosen recording.
+You can start with silent visual previews. For the full cut, supply a recording you have permission to use. The agent times the edit to that exact passage.
+
+## Time and cost
+
+A full Cycles render can take hours. Hardware, samples and scene complexity matter. Time a few representative preview frames first and check disk space before committing to a full cut. Coding agents use tokens or plan allowances. One agent can handle the review checklist. Extra agents and repeat renders can increase usage. Paid rendering services are optional.
 
 ## What runs locally
 
@@ -43,6 +49,7 @@ The project runner creates a city workspace, renders an editable Blender scene a
 ```sh
 python3 film.py doctor
 python3 film.py init "Mumbai" local/mumbai
+python3 film.py preview local/mumbai --frames 1 12
 ```
 
 See [the agent workflow](AGENTS.md) for preview and approval commands. Set BLENDER and FFMPEG environment variables if the executables are outside your PATH. On Windows, use `py -3` for Python. For a brief alone, run `python3 city.py "New York"` or [copy the prompt](PROMPT.md).
@@ -65,3 +72,8 @@ This starter includes selected Blender code and a reusable brief. The original H
 ## Credits
 
 Map © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). This is an independent fan project. The series’ footage, models and music are not included.
+
+
+## License
+
+The code and accompanying documentation are available under the [MIT License](LICENSE). The cover image, external recordings, map data and third-party references are outside this grant.

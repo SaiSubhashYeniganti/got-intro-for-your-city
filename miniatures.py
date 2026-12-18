@@ -1,4 +1,4 @@
-"""Select background miniatures from local OSM GeoJSON or compressed Hyderabad rows."""
+"""Select background miniatures from local OpenStreetMap building footprints."""
 import argparse
 import gzip
 import json

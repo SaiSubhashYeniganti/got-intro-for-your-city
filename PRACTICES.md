@@ -37,7 +37,7 @@ These are examples to adapt. Trace each handoff on the map. When compressing dis
 
 ### Six suggested review roles
 
-Use six independent reviewers across the project when available. Assign relevant roles to each checkpoint. A small team can cover multiple roles in separate passes. Record who actually reviewed what.
+Start with one agent doing a single pass over the relevant questions. For a larger project, optionally split these six roles across independent reviewers. Record who actually reviewed what.
 
 | Role | Question |
 | --- | --- |
@@ -48,7 +48,7 @@ Use six independent reviewers across the project when available. Assign relevant
 | Music and sound | Does the crescendo survive mono playback and the final encode? |
 | Language and mobile readability | Is every sign correct and readable before the camera leaves? |
 
-Ask for independent notes before sharing others' findings. Identify a frame, a visible or audible problem, a proposed change and a retest. Human viewers make the creative decisions.
+When using a team, ask for independent notes before sharing others' findings. Identify a frame, a visible or audible problem, a proposed change and a retest. Human viewers make the creative decisions.
 
 ## Map recipe
 

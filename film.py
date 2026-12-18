@@ -51,6 +51,38 @@ def init(args):
     shutil.copyfile(ROOT/'template.py', project/'build.py')
     print(project, '— read BRIEF.md and propose the route for human approval.')
 
+def check_mix(path, frames):
+    import wave
+    try:
+        with wave.open(str(path)) as w:
+            if w.getparams()[:4] == (2,2,48000,frames):
+                w.setpos(frames-1)
+                if len(w.readframes(1)) == 4:
+                    return
+    except (wave.Error, EOFError):
+        pass
+    raise SystemExit(f'Expected 48 kHz stereo PCM16 with {frames} sample frames in {path.name}. Check the start offset and source length.')
+
+def music(args):
+    import math
+    project = args.folder.resolve()
+    target = project/'mix.wav'
+    if not (project/'city.json').is_file() or not args.file.is_file():
+        raise SystemExit('Provide an existing project and a local recording. See AUDIO.md.')
+    if target.exists():
+        raise SystemExit('mix.wav already exists. Preserve it before importing another track.')
+    if not math.isfinite(args.start) or args.start < 0 or not tool('ffmpeg'):
+        raise SystemExit('Use a nonnegative start time and install FFmpeg.')
+    with tempfile.TemporaryDirectory(dir=project) as tmp:
+        path = Path(tmp)/'passage.wav'
+        subprocess.run([tool('ffmpeg'),'-nostdin','-loglevel','error','-protocol_whitelist','file',
+                        '-ss',str(args.start),'-i',str(args.file.resolve()),'-map','0:a:0','-t','60',
+                        '-map_metadata','-1','-ar','48000','-ac','2','-c:a','pcm_s16le',str(path)],check=True)
+        check_mix(path,2880000)
+        with path.open('rb') as src, target.open('xb') as dst:
+            shutil.copyfileobj(src,dst)
+    print('Mix ready. Review the full cut with audio before approval.')
+
 def render(args):
     project = args.folder.resolve()
     final = args.action == 'final'
@@ -72,16 +104,21 @@ def render(args):
         raise SystemExit('Run film.py doctor. Set BLENDER and FFMPEG to executable paths.')
     excerpt = (start,end) != (1,COUNT) and (project/'excerpt.wav').is_file()
     audio = project/('excerpt.wav' if excerpt else 'mix.wav')
-    if not audio.exists():
-        raise SystemExit('Supply the complete 60-second mix.wav before rendering.')
-    import wave
-    with wave.open(str(audio)) as w:
-        if w.getnchannels()!=2 or w.getframerate()!=48000 or w.getnframes()!=((end-start+1)*2000 if excerpt else 60*48000):
-            raise SystemExit(f'Expected 48 kHz stereo PCM WAV with {(end-start+1)*2000 if excerpt else 2880000} sample frames in {audio.name}.')
+    silent = not audio.exists()
+    if silent:
+        if final:
+            raise SystemExit('An approved preview with music is required. See AUDIO.md.')
+        print('Silent visual preview. See AUDIO.md to add music.')
+        sound = ['-f','lavfi','-i','anullsrc=r=48000:cl=stereo']
+    else:
+        check_mix(audio,(end-start+1)*2000 if excerpt else 2880000)
+        sound = ['-ss',str(0 if excerpt else (start-1)/FPS),'-i',str(audio)]
     if 'Calibration only.' in (project/'build.py').read_text(encoding='utf-8') and end-start >= 24:
         raise SystemExit('Replace the calibration function before rendering more than one second.')
     out.mkdir(exist_ok=True)
     label = 'master' if final else f'preview-{start}-{end}'
+    if silent:
+        label += '-silent'
     with tempfile.TemporaryDirectory(dir=out) as tmp:
         tmp = Path(tmp)
         subprocess.run([tool('blender'), '-b', '--factory-startup','--python-exit-code','1','-P',
@@ -91,7 +128,7 @@ def render(args):
             raise SystemExit('Incomplete frame sequence.')
         video = tmp/'film.mp4'
         subprocess.run([tool('ffmpeg'),'-loglevel','error','-framerate',str(FPS),'-start_number',str(start),
-                        '-i',str(tmp/'%04d.png'),'-ss',str(0 if excerpt else (start-1)/FPS),'-i',str(audio),
+                        '-i',str(tmp/'%04d.png'),*sound,
                         '-t',str((end-start+1)/FPS),'-c:v','libx264','-crf','16','-pix_fmt','yuv420p',
                         '-c:a','aac','-b:a','256k','-movflags','+faststart',str(video)],check=True)
         if version(project) != key:
@@ -102,7 +139,7 @@ def render(args):
         video.replace(dest)
         (tmp/'scene.blend').replace(dest.with_suffix('.blend'))
         print(dest)
-        if not final and (start,end)==(1,COUNT):
+        if not final and not silent and (start,end)==(1,COUNT):
             proof.write_text(json.dumps(dict(inputs=key,video=checksum,file=dest.name,id=ident)))
             print('Full preview ID', ident, '— wait for human review.')
 
@@ -112,10 +149,14 @@ if __name__ == '__main__':
     sub.add_parser('doctor')
     demo = sub.add_parser('demo')
     demo.add_argument('folder',type=Path,nargs='?',default=Path('local/charminar'))
+    m = sub.add_parser('music')
+    m.add_argument('folder',type=Path)
+    m.add_argument('file',type=Path)
+    m.add_argument('--start',type=float,default=0)
     p = sub.add_parser('init')
     p.add_argument('city')
     p.add_argument('folder',type=Path)
-    p.add_argument('--music', choices=['original','got'],default='original')
+    p.add_argument('--music', choices=['got','custom'],default='got')
     for action in ('preview','final'):
         p = sub.add_parser(action)
         p.add_argument('folder',type=Path)
@@ -146,6 +187,8 @@ if __name__ == '__main__':
         subprocess.run([tool('blender'),'-b','--factory-startup','--python-exit-code','1','-P',
                         str(ROOT/'examples/hyderabad/demo.py'),'--',str(args.folder.resolve())],check=True)
         print('Open',args.folder/'Charminar.blend','and play frames 1–144.')
+    elif args.action=='music':
+        music(args)
     elif args.action=='init':
         init(args)
     else:

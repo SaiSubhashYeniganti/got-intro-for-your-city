@@ -8,4 +8,4 @@ local/
 __pycache__/
 assets/maquette/
 *.blend*
-*.wav
+.DS_Store

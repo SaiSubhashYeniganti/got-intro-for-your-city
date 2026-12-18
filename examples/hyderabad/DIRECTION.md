@@ -1,4 +1,7 @@
-# Hyderabad in Code · A reusable creative brief
+# Hyderabad example brief
+
+Use this example only for Hyderabad. For another city, start with the [general prompt](../../PROMPT.md).
+
 
 This reusable brief combines creative decisions from the [Hyderabad film](https://x.com/saiyeniganti/status/2132312326116385243) with suggested practices for new projects. The checkpoints below apply to the new project. It was written retrospectively.
 
@@ -30,11 +33,13 @@ Use Blender’s Python API to build editable scenes. Separate the city data, lan
 
 ### Make the music drive the picture
 
-Write or license one continuous, forceful score. Establish a pulse immediately. Develop a memorable low-string theme through changes in rhythm, harmony and orchestration. Bring in heavy percussion and brass as the city opens up. Save the fullest sound for the final skyline. Keep the ending clean and let its resonance carry into the pearl. Avoid repeated loops, soothing interludes and abrupt track changes.
+Use [Ramin Djawadi’s Main Title](https://music.apple.com/us/song/1440799057) as the default reference. The listening link and credit grant no permission to reuse music. Use only a local recording cleared for the intended use. Follow AUDIO.md when available. If the file is missing, continue with silent visual previews. Get the chosen audio before finalising timing and requesting full-cut approval.
 
 Give the score and animation a shared cue sheet. At Durgam Cheruvu, draw the 52 bridge stays into tension in pairs across 26 musical attacks. Let the viewer hear the pattern and then anticipate the next cable. Use mechanical clicks, distant traffic and water sparingly. Check that the score stays powerful and clear on phone speakers without clipping.
 
 ### Pause for human review at each phase
+
+For fewer interruptions, offer to present the look test and storyboard together, then the rough cut and first scene together. Get agreement to group them first. Record decisions for each item separately. Always keep final preview approval explicit.
 
 Show the user a labelled version at each checkpoint. Explain what changed and ask for approval or revisions. Wait for their explicit approval before advancing. If they request changes, revise and show the updated version again. Silence and agent reviews do not count as user approval.
 
@@ -51,12 +56,12 @@ Show the user a labelled version at each checkpoint. Explain what changed and as
 7. **Full low-resolution cut.** Show the entire film with titles, effects and the intended mix. Ask the user to approve this specific version for high-resolution rendering. Until they explicitly agree, keep every render at preview resolution, including stills and test shots. If the creative edit changes, submit a revised low-resolution cut for approval.
 8. **Final master.** After rendering, show the finished film to the user for a final picture and sound review before release.
 
-### Use independent reviewers before each human review
+### Review with one agent or a team
 
-1. Aim for six independent reviewers across the film covering local accuracy, materials and light, mechanical motion, camera continuity, music and sound, and language and phone readability. Use the roles relevant to each checkpoint. If fewer reviewers are available, check the remaining areas yourself. Distinguish self-checks from independent feedback.
+1. One agent can check local accuracy, lighting, mechanical motion, camera continuity, sound and mobile lettering in a single pass. Six independent specialists are an optional way to divide those questions. Report only the reviews actually performed.
 2. Ask for the exact frame or musical cue where the illusion breaks, what the viewer notices and one proposed fix. For local recognition, hide labels. For camera continuity, mute the film. For the crescendo, listen without picture. Then watch the complete film uninterrupted.
 3. Compare revisions against the earlier pass. Keep a short record of the creative decision, the problem it solved and the test that confirmed it. Prioritise fixes that change what the audience sees or feels.
 
 ### Deliver
 
-Only after the user approves the full low-resolution cut, render 1,440 frames at 24 fps in 1920 × 1080 or higher. Deliver an editable Blender project, source scripts, asset manifest, original or cleared audio stems, high-quality master and social MP4. Include map attribution and asset credits with the release. Check missing textures, duplicate or dropped frames, title legibility, audio sync and the loop on a phone and a large screen. Test the documented build in a clean folder and flag any missing dependencies.
+Only after the user approves the full low-resolution cut, render 1,440 frames at 24 fps in 1920 × 1080 or higher. Deliver an editable Blender project, source scripts, asset manifest, permitted audio stems, high-quality master and social MP4. Include map attribution and asset credits with the release. Check missing textures, duplicate or dropped frames, title legibility, audio sync and the loop on a phone and a large screen. Test the documented build in a clean folder and flag any missing dependencies.
