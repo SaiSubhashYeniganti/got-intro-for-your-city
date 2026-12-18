@@ -32,6 +32,11 @@ Astra gathered 63 reference photos and 22 clips, wrote the code and drove Blende
 
 The Hyderabad cut on X uses **[Main Title by Ramin Djawadi](https://music.apple.com/us/song/1440799057)**. This is the default musical reference. [How to add music and check permissions](AUDIO.md). The recording is not included. Composer credit alone does not give permission to use the track.
 
+## Time the music to the city
+
+- **Game of Thrones theme (default).** [Mark musical accents and sync the animation](AUDIO.md#sync-the-game-of-thrones-theme-to-your-city) using your authorised recording. The cue helper adds Blender timeline markers.
+- **Your own score.** [Try a 24-bar composition plan](AUDIO.md#compose-your-own-score) with a local motif, mechanical accents and a rising finale. Start with `python3 film.py init "Mumbai" local/mumbai --music compose`.
+
 ## How your city takes shape
 
 First, choose the landmarks together using the numbered route sketch. The agent fills in stops.json and runs `python3 route.py local/mumbai` to create a local HTML file with links to OpenStreetMap. Compare several visual treatments drawn from local references and review a short moving look test. Approve the [storyboard](STORYBOARD.md), rough cut and each major scene. The [good practices guide](PRACTICES.md) includes filmmaking tips, six suggested review roles and a [working OpenStreetMap miniature selector](PRACTICES.md#map-recipe). After two scenes you can let the agent work through the rest together. Only approve a full-resolution render after watching the complete low-resolution cut.

@@ -42,11 +42,12 @@ def init(args):
         raise SystemExit('Project already exists. Resume from REVIEW.md or choose a new folder.')
     project.mkdir(parents=True)
     (project/'BRIEF.md').write_bytes(brief)
+    (project/'cues.csv').write_text('seconds,cue,action\n')
     (project/'stops.json').write_text('[]\n')
     (project/'REVIEW.md').write_text('# Human approvals and revisions\n\nAwaiting landmark selection.\n')
     (project/'SOURCES.md').write_text('# References, attributions and asset permissions\n')
     (project/'city.json').write_text(json.dumps(dict(city=city, music=args.music), indent=2))
-    for name in ('STORYBOARD.md','PRACTICES.md','miniatures.py'):
+    for name in ('STORYBOARD.md','PRACTICES.md','miniatures.py','cues.py','AUDIO.md'):
         shutil.copyfile(ROOT/name, project/name)
     shutil.copyfile(ROOT/'template.py', project/'build.py')
     print(project, '— read BRIEF.md and propose the route for human approval.')
@@ -156,7 +157,7 @@ if __name__ == '__main__':
     p = sub.add_parser('init')
     p.add_argument('city')
     p.add_argument('folder',type=Path)
-    p.add_argument('--music', choices=['got','custom'],default='got')
+    p.add_argument('--music', choices=['got','custom','compose'],default='got')
     for action in ('preview','final'):
         p = sub.add_parser(action)
         p.add_argument('folder',type=Path)

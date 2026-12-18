@@ -1,6 +1,7 @@
 """Edit build_city and camera keys in the local copy. Units are miniature centimetres."""
 import json
 import math
+import runpy
 import sys
 from pathlib import Path
 import bpy
@@ -12,6 +13,12 @@ city = json.loads(Path('city.json').read_text())['city']
 bpy.ops.wm.read_factory_settings(use_empty=True)
 scene = bpy.context.scene
 scene.name = city
+cues = {}
+if Path('cues.csv').exists():
+    read_cues = runpy.run_path('cues.py')['read_cues']
+    for name, frame, sample, action in read_cues('cues.csv'):
+        scene.timeline_markers.new(name, frame=frame)
+        cues[name] = frame
 scene.frame_start, scene.frame_end = 1, 1440
 scene.render.fps = 24
 scene.render.engine = 'CYCLES'

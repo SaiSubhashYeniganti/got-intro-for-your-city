@@ -34,7 +34,7 @@ Use Blender’s Python API to build editable scenes. Separate the city data, lan
 
 ### Make the music drive the picture
 
-Use [Ramin Djawadi’s Main Title](https://music.apple.com/us/song/1440799057) as the default reference. The listening link and credit grant no permission to reuse music. Use only a local recording cleared for the intended use. Follow AUDIO.md when available. If the file is missing, continue with silent visual previews. Get the chosen audio before finalising timing and requesting full-cut approval.
+Use [Ramin Djawadi’s Main Title](https://music.apple.com/us/song/1440799057) as the default reference. The listening link and credit grant no permission to reuse music. Use only a local recording cleared for the intended use. Follow AUDIO.md when available. If the file is missing, continue with silent visual previews. If the user chooses to compose instead, follow the optional 24-bar guide in AUDIO.md and agree on a new motif and short musical sketch first. For either choice, mark accents from the actual mix in cues.csv and align contact keyframes with the resulting Blender markers. Verify the beginning, middle and end in the encoded preview before full-cut approval.
 
 Listen to the selected track and agree on a continuous passage with a strong opening, a rising pulse and a resolved climax. Map actual musical accents to frame numbers and tie one landmark’s assembly to a recognisable musical pattern. If the track changes, rebuild the cue sheet and get the revised preview approved. Use mechanical clicks, distant traffic and water sparingly. Check that the score stays powerful and clear on phone speakers without clipping.
 
